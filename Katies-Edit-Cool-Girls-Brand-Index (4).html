@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Cool Girls Brand Index — Katie's Edit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script crossorigin src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script crossorigin src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script crossorigin src="https://cdn.jsdelivr.net/npm/prop-types@15.8.1/prop-types.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/recharts@2.12.7/umd/Recharts.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.24.7/babel.min.js"></script>
+<style>
+  :root {
+    /* Katie's Edit palette: monochrome + signature burgundy */
+    --paper: #FFFFFF;
+    --ink: #111111;
+    --ink-soft: #2A2A2A;
+    --muted: #6B6B6B;
+    --muted-soft: #9A9A9A;
+    --line: #111111;
+    --line-soft: #E8E8E8;
+    --tint: #F7F4F1;
+    --burgundy: #7C1E2C;
+    --burgundy-deep: #5C1620;
+    --burgundy-soft: #9A2E3F;
+    --burgundy-tint: #F5EBED;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: #FFFFFF;
+    color: #111111;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+  .serif {
+    font-family: 'Fraunces', Georgia, serif;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+  /* Heavy display = the Katie's Edit wordmark feel */
+  .display {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+  }
+  .display-medium {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.0;
+  }
+  .small-caps {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 10px;
+    font-weight: 600;
+    color: #111111;
+  }
+  .small-caps-muted {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 10px;
+    font-weight: 500;
+    color: #6B6B6B;
+  }
+  .hairline { border-color: #111111; }
+  .hairline-soft { border-color: #E8E8E8; }
+  .card {
+    background: #FFFFFF;
+    border-top: 1px solid #111111;
+  }
+  .card-bordered {
+    background: #FFFFFF;
+    border: 1px solid #111111;
+  }
+  .insight {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.45;
+    color: #2A2A2A;
+    padding: 18px 0 0 0;
+    border-top: 1px solid #E8E8E8;
+    margin-top: 18px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    border: 1px solid #111111;
+    background: #FFFFFF;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    color: #111111;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    border-radius: 999px;
+    font-weight: 500;
+  }
+  .chip:hover { background: #111111; color: #FFFFFF; }
+  .chip.active {
+    background: #7C1E2C;
+    color: #FFFFFF;
+    border-color: #7C1E2C;
+  }
+  .btn {
+    border: 1px solid #111111;
+    padding: 11px 22px;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    background: #FFFFFF;
+    color: #111111;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-weight: 600;
+    border-radius: 999px;
+  }
+  .btn:hover { background: #111111; color: #FFFFFF; }
+  .btn-primary {
+    background: #7C1E2C;
+    border-color: #7C1E2C;
+    color: #FFFFFF;
+  }
+  .btn-primary:hover { background: #5C1620; border-color: #5C1620; }
+  .number-display {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    font-size: 64px;
+    line-height: 0.9;
+    color: #111111;
+    letter-spacing: -0.04em;
+  }
+  .rule { height: 1px; background: #E8E8E8; width: 100%; }
+  .rule-thick { height: 3px; background: #7C1E2C; width: 48px; }
+  .rule-black { height: 1px; background: #111111; width: 100%; }
+  input[type="text"], select {
+    background: #FFFFFF;
+    border: none;
+    border-bottom: 1.5px solid #111111;
+    padding: 12px 0;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    color: #111111;
+    width: 100%;
+    outline: none;
+    border-radius: 0;
+    font-weight: 400;
+  }
+  input[type="text"]:focus, select:focus { border-bottom-color: #7C1E2C; border-bottom-width: 2px; }
+  input[type="text"]::placeholder { color: #9A9A9A; }
+  input[type="range"] { accent-color: #7C1E2C; }
+  .scrollbar-thin::-webkit-scrollbar { width: 4px; height: 4px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: #111111; border-radius: 0; }
+  table { font-size: 13px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+  th {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 9px;
+    color: #111111;
+  }
+  .row-hover:hover { background: #F7F4F1; }
+  .ornament {
+    text-align: center;
+    color: #111111;
+    font-size: 8px;
+    letter-spacing: 0.8em;
+    margin: 3rem 0;
+    text-transform: uppercase;
+  }
+  details summary { cursor: pointer; list-style: none; }
+  details summary::-webkit-details-marker { display: none; }
+  #loading { display: flex; align-items: center; justify-content: center; height: 100vh; font-family: 'Fraunces', serif; font-style: italic; color: #6B6B6B; font-size: 18px; }
+  #error-banner { display: none; background: #7C1E2C; color: #FFFFFF; padding: 16px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; text-align: center; letter-spacing: 0.03em; }
+  .burgundy-accent { color: #7C1E2C; }
+  /* The signature *edit highlight — like the screenshot */
+  .edit-highlight {
+    background: #FFFFFF;
+    color: #7C1E2C;
+    padding: 0 0.12em;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<div id="error-banner"></div>
+<div id="root"><div id="loading">Setting the page…</div></div>
+
+<!-- DATA SCRIPT — plain JS, no Babel — runs first -->
+<script>
+window.BRANDS_DATA = [{"brand": "440ME", "category": "Fashion", "subCategory": "Statement Dressing", "country": "Canada", "cityHub": "Vancouver", "aesthetic": ["Editorial", "Trend-Forward", "Polished"], "priceTier": "Mid-High", "coolGirlScore": 7, "confidence": "confirmed", "website": "https://440me.com", "description": "Emerging fashion label known for elevated statement dressing with a sleek, directional point of view."}, {"brand": "Auralee", "category": "Fashion", "subCategory": "Essentials", "country": "Japan", "cityHub": "Tokyo", "aesthetic": ["Quiet Luxury", "Minimalist", "Refined"], "priceTier": "High", "coolGirlScore": 10, "confidence": "confirmed", "website": "https://auralee.jp", "description": "Japanese label celebrated for its exceptional fabric development, quiet luxury aesthetic, and perfectly executed wardrobe staples."}, {"brand": "Porto Studio", "category": "Fashion", "subCategory": "Tailoring", "country": "USA", "cityHub": "New York", "aesthetic": ["Minimalist", "Architectural", "Editorial"], "priceTier": "Mid-High", "coolGirlScore": 7, "confidence": "confirmed", "website": "https://portostudio.com", "description": "NYC-based minimal luxury ready-to-wear label with architectural tailoring and understated styling."}, {"brand": "Chan Luu", "category": "Jewelry", "subCategory": "Layered", "country": "USA", "cityHub": "Los Angeles", "aesthetic": ["Artisanal", "Laid-Back Luxury", "Organic"], "priceTier": "Mid", "coolGirlScore": 6, "confidence": "confirmed", "website": "https://chanluu.com", "description": "California-based jewelry and accessories brand blending artisan craftsmanship with laid-back luxury."}, {"brand": "Sloan", "category": "Fashion", "subCategory": "Essentials", "country": "Mexico", "cityHub": "Mexico City", "aesthetic": ["Minimalist", "Polished", "Elevated Essentials"], "priceTier": "Mid-High", "coolGirlScore": 7, "confidence": "confirmed", "website": "https://sloanstudio.com", "description": "Mexico City-based ready-to-wear label focused on elevated minimalist essentials and polished everyday dressing."}, {"brand": "Jasmine Sparrow", "category": "Jewelry", "subCategory": "Sculptural", "country": "New Zealand", "cityHub": null, "aesthetic": ["Sculptural", "Artisanal", "Organic"], "priceTier": "Mid-High", "coolGirlScore": 8, "confidence": "confirmed", "website": "https://jasminesparrow.com", "description": "New Zealand jewelry designer known for sculptural, handcrafted pieces inspired by nature and organic forms."}, {"brand": "Attega", "category": "Accessories", "subCategory": "Leather Goods", "country": "Italy", "cityHub": null, "aesthetic": ["Sculptural", "Quiet Luxury", "Refined"], "priceTier": "High", "coolGirlScore": 8, "confidence": "inferred", "website": "https://attega.com", "description": "Luxury accessories label specializing in sculptural leather goods with a refined modern aesthetic."}, {"brand": "Puerta Negra", "category": "Fashion", "subCategory": "Resortwear", "country": "Mexico", "cityHub": null, "aesthetic": ["Artisanal", "Vacation", "Globally-Inspired"], "priceTier": "Mid-High", "coolGirlScore": 7, "confidence": "inferred", "website": "https://puertanegra.com", "description": "Resortwear and ready-to-wear label recognized for artisanal textures and handcrafted details."}, {"brand": "Jude", "category": "Fashion", "subCategory": "Essentials", "country": "Italy", "cityHub": null, "aesthetic": ["Minimalist", "Quiet Luxury", "Modern"], "priceTier": "Mid-High", "coolGirlScore": 7, "confidence": "inferred", "website": "https://jude.com", "description": "Minimalist label focused on wearable silhouettes and elevated everyday staples."}, {"brand": "Aflalo", "category": "Fashion", "subCategory": "Tailoring", "country": "USA", "cityHub": "New York", "aesthetic": ["Romantic", "Polished", "Sophisticated"], "priceTier": "High", "coolGirlScore": 7, "confidence": "confirmed", "website": "https://aflalo.com", "description": "Tailored womenswear label by Yael Aflalo (founder of Reformation), blending polished sophistication with feminine ease."}, {"brand": "Nina Runsdorf", "category": "Jewelry", "subCategory": "Fine Jewelry", "country": "USA", "cityHub": "New York", "aesthetic": ["Heirloom", "Statement", "Glamorous"], "priceTier": "High", "coolGirlScore": 9, "confidence": "confirmed", "website": "https://ninarunsdorf.com", "description": "Luxury fine jewelry designer known for bold statement stones and modern heirloom pieces."}, {"brand": "Amir Taghi", "category": "Fashion", "subCategory": "Eveningwear", "country": "USA", "cityHub": "Houston", "aesthetic": ["Romantic", "Glamorous", "Couture-Inspired"], "priceTier": "High", "coolGirlScore": 7, "confidence": "inferred", "website": "https://amirtaghi.com", "description": "Designer label recognized for feminine glamour and couture-inspired silhouettes."}, {"brand": "Birrot", "category": "Fashion", "subCategory": "Tailoring", "country": "South Korea", "cityHub": "Seoul", "aesthetic": ["Scandinavian", "Minimalist", "Editorial"], "priceTier": "Mid-High", "coolGirlScore": 7, "confidence": "inferred", "website": "https://birrot.com", "description": "Scandinavian-inspired label focused on modern tailoring and clean minimalist dressing."}, {"brand": "Kule", "category": "Fashion", "subCategory": "Knitwear", "country": "USA", "cityHub": "New York", "aesthetic": ["Playful", "Americana", "Relaxed"], "priceTier": "Mid", "coolGirlScore": 6, "confidence": "confirmed", "website": "https://kule.com", "description": "Playful essentials brand beloved for striped knits and elevated basics with relaxed Americana styling."}, {"brand": "Jimmy Fairly", "category": "Eyewear", "subCategory": "Frames", "country": "France", "cityHub": "Paris", "aesthetic": ["Parisian", "Vintage-Inspired", "Cool"], "priceTier": "Mid", "coolGirlScore": 7, "confidence": "confirmed", "website": "https://jimmyfairly.com", "description": "Parisian eyewear label offering fashion-forward frames with a cool, effortless sensibility."}, {"brand": "Emanuelle Pantanella", "category": "Fashion", "subCategory": "Resortwear", "country": "Italy", "cityHub": "Rome", "aesthetic": ["Vacation", "Glamorous", "Mediterranean"], "priceTier": "Mid-High", "coolGirlScore": 7, "confidence": "inferred", "website": "https://emanuellepantanella.com", "description": "Italian resortwear label celebrated for crochet details, beach-ready dressing, and luxe vacation aesthetics."}, {"brand": "Almada Label", "category": "Fashion", "subCategory": "Knitwear", "country": "Finland", "cityHub": "Helsinki", "aesthetic": ["Scandinavian", "Quiet Luxury", "Refined"], "priceTier": "Mid-High", "coolGirlScore": 8, "confidence": "confirmed", "website": "https://almadalabel.com", "description": "Helsinki-based knitwear brand by Alexa Dagmar and Linda Juhola, blending Nordic minimalism with elevated essentials."}, {"brand": "Attersee", "category": "Fashion", "subCategory": "Essentials", "country": "USA", "cityHub": "New York", "aesthetic": ["Quiet Luxury", "Sophisticated", "Modern"], "priceTier": "High", "coolGirlScore": 8, "confidence": "confirmed", "website": "https://shopattersee.com", "description": "NYC-based brand by former T Magazine editor Isabel Wilkinson Schor, named for the Austrian lake Klimt summered at."}, {"brand": "ARMA", "category": "Fashion", "subCategory": "Outerwear", "country": "Netherlands", "cityHub": "Amsterdam", "aesthetic": ["Quiet Luxury", "Sleek", "Refined"], "priceTier": "High", "coolGirlScore": 7, "confidence": "confirmed", "website": "https://armalederland.com", "description": "Luxury leather and outerwear brand recognized for sleek tailoring and elevated craftsmanship."}, {"brand": "Cano", "category": "Footwear", "subCategory": "Sandals", "country": "Mexico", "cityHub": "Mexico City", "aesthetic": ["Artisanal", "Globally-Inspired", "Heritage"], "priceTier": "Mid", "coolGirlScore": 7, "confidence": "inferred", "website": "https://cano-shoe.com", "description": "Handcrafted footwear brand rooted in traditional Mexican artisan techniques."}, {"brand": "Deiji Studios", "category": "Fashion", "subCategory": "Loungewear", "country": "Australia", "cityHub": "Byron Bay", "aesthetic": ["Relaxed", "Minimalist", "Quiet Luxury"], "priceTier": "Mid-High", "coolGirlScore": 7, "confidence": "confirmed", "website": "https://deijistudios.com", "description": "Australian label specializing in relaxed linen dressing and effortless essentials."}, {"brand": "Cawley Studio", "category": "Fashion", "subCategory": "Workwear", "country": "UK", "cityHub": "London", "aesthetic": ["Workwear", "Artisanal", "Editorial"], "priceTier": "Mid-High", "coolGirlScore": 8, "confidence": "confirmed", "website": "https://cawleystudio.com", "description": "British label recognized for utilitarian silhouettes, handcrafted fabrics, and workwear-inspired tailoring."}, {"brand": "Don't Let Disco", "category": "Jewelry", "subCategory": "Statement", "country": "USA", "cityHub": "New York", "aesthetic": ["Playful", "Trend-Forward", "Statement"], "priceTier": "Mid", "coolGirlScore": 7, "confidence": "confirmed", "website": "https://dontletdisco.com", "description": "Playful NYC-based jewelry brand using Murano glass and reclaimed vintage finds for a nostalgic feel."}, {"brand": "Ruadh", "category": "Fashion", "subCategory": "Denim", "country": "USA", "cityHub": "New York", "aesthetic": ["Minimalist", "Editorial", "Moody"], "priceTier": "Mid-High", "coolGirlScore": 7, "confidence": "confirmed", "website": "https://ruadh.com", "description": "NYC brand founded by a Scottish designer. 'Ruadh' means red in Gaelic — denim is the heart of the line."}, {"brand": "BRUT Archives", "category": "Vintage", "subCategory": "Heritage", "country": "France", "cityHub": "Paris", "aesthetic": ["Vintage", "Heritage", "Workwear"], "priceTier": "Mid-High", "coolGirlScore": 8, "confidence": "inferred", "website": "https://brut-clothing.com", "description": "Vintage archive platform specializing in rare military, workwear, and heritage fashion pieces."}, {"brand": "La Collection", "category": "Fashion", "subCategory": "Tailoring", "country": "Belgium", "cityHub": "Antwerp", "aesthetic": ["European", "Minimalist", "Sophisticated"], "priceTier": "High", "coolGirlScore": 7, "confidence": "inferred", "website": "https://lacollection.be", "description": "Belgian luxury label focused on sophisticated essentials, sharp tailoring, and timeless dressing."}, {"brand": "Henri", "category": "Fashion", "subCategory": "Knitwear", "country": "USA", "cityHub": "New York", "aesthetic": ["Quiet Luxury", "Relaxed", "Effortless"], "priceTier": "Mid-High", "coolGirlScore": 8, "confidence": "confirmed", "website": "https://henri-paris.com", "description": "NYC-based knitwear brand built around everyday staples — quality, fit, and ease."}, {"brand": "Sophie Buhai", "category": "Jewelry", "subCategory": "Sculptural", "country": "USA", "cityHub": "Los Angeles", "aesthetic": ["Sculptural", "Minimalist", "Heirloom"], "priceTier": "High", "coolGirlScore": 10, "confidence": "confirmed", "website": "https://sophiebuhai.com", "description": "LA-based designer redefining silver jewelry as wearable sculpture — between 1920s surrealism and modern minimalism."}, {"brand": "Slvrlake", "category": "Denim", "subCategory": "Premium Denim", "country": "USA", "cityHub": "Los Angeles", "aesthetic": ["Vintage-Inspired", "Americana", "Relaxed"], "priceTier": "Mid-High", "coolGirlScore": 7, "confidence": "confirmed", "website": "https://slvrlake.com", "description": "LA-based denim label combining premium Italian denim with raw, 90s-inspired silhouettes."}, {"brand": "Delarge", "category": "Eyewear", "subCategory": "Sunglasses", "country": "Spain", "cityHub": "Barcelona", "aesthetic": ["Vintage-Inspired", "70s", "Editorial"], "priceTier": "Mid-High", "coolGirlScore": 7, "confidence": "confirmed", "website": "https://delarge.co", "description": "Barcelona-based eyewear brand making sunglasses with 70s references and a clean, contemporary edge."}, {"brand": "Jamie Haller", "category": "Footwear", "subCategory": "Loafers", "country": "USA", "cityHub": "Los Angeles", "aesthetic": ["Minimalist", "Quiet Luxury", "Polished"], "priceTier": "High", "coolGirlScore": 8, "confidence": "inferred", "website": "https://jamiehaller.com", "description": "Luxury footwear designer recognized for minimalist penny loafers and timeless craftsmanship."}, {"brand": "Prounis", "category": "Jewelry", "subCategory": "Fine Jewelry", "country": "USA", "cityHub": "New York", "aesthetic": ["Heirloom", "Artisanal", "Romantic"], "priceTier": "High", "coolGirlScore": 10, "confidence": "confirmed", "website": "https://prounisjewelry.com", "description": "NYC fine jewelry handmade in 22-karat gold — intimate, historical, and built to be passed down."}, {"brand": "Liberowe", "category": "Fashion", "subCategory": "Tailoring", "country": "UK", "cityHub": "London", "aesthetic": ["Romantic", "Tailoring", "Heritage"], "priceTier": "High", "coolGirlScore": 8, "confidence": "confirmed", "website": "https://liberowe.com", "description": "London label fusing Indian menswear traditions with the effortless glamour of 1970s Paris."}, {"brand": "Carelli", "category": "Fashion", "subCategory": "Outerwear", "country": "Netherlands", "cityHub": "Amsterdam", "aesthetic": ["Statement", "Cool", "Editorial"], "priceTier": "Mid-High", "coolGirlScore": 6, "confidence": "confirmed", "website": "https://carelli.com", "description": "Amsterdam-based label known for cool statement outerwear."}, {"brand": "With Nothing Underneath", "category": "Fashion", "subCategory": "Shirting", "country": "UK", "cityHub": "London", "aesthetic": ["Menswear-Inspired", "Quiet Luxury", "Effortless"], "priceTier": "Mid-High", "coolGirlScore": 8, "confidence": "confirmed", "website": "https://withnothingunderneath.com", "description": "British shirting brand beloved for perfectly oversized button-downs and menswear-inspired staples."}, {"brand": "Wales Bonner", "category": "Fashion", "subCategory": "Tailoring", "country": "UK", "cityHub": "London", "aesthetic": ["Heritage", "Editorial", "Sport"], "priceTier": "High", "coolGirlScore": 10, "confidence": "confirmed", "website": "https://walesbonner.com", "description": "Designer Grace Wales Bonner's label, blending British heritage with Afro-Atlantic history. Incoming Hermès creative director."}, {"brand": "Sophie Bille Brahe", "category": "Jewelry", "subCategory": "Fine Jewelry", "country": "Denmark", "cityHub": "Copenhagen", "aesthetic": ["Scandinavian", "Heirloom", "Delicate"], "priceTier": "High", "coolGirlScore": 10, "confidence": "confirmed", "website": "https://sophiebillebrahe.com", "description": "Danish fine jewelry, inspired by the night sky — minimal but not boring, refined but slightly avant-garde."}, {"brand": "A.Emery", "category": "Footwear", "subCategory": "Sandals", "country": "Australia", "cityHub": "Sydney", "aesthetic": ["Minimalist", "Quiet Luxury", "Sleek"], "priceTier": "Mid-High", "coolGirlScore": 9, "confidence": "confirmed", "website": "https://aemery.com", "description": "Australian minimalist footwear, focused on clean lines and a great price point for the quality."}, {"brand": "Still Here New York", "category": "Denim", "subCategory": "Premium Denim", "country": "USA", "cityHub": "New York", "aesthetic": ["Vintage-Inspired", "Americana", "Workwear"], "priceTier": "Mid-High", "coolGirlScore": 7, "confidence": "confirmed", "website": "https://stillhere.nyc", "description": "NYC denim brand with relaxed-but-considered vintage Americana energy."}, {"brand": "Alex Eagle", "category": "Fashion", "subCategory": "Essentials", "country": "UK", "cityHub": "London", "aesthetic": ["Quiet Luxury", "Curated", "Refined"], "priceTier": "High", "coolGirlScore": 8, "confidence": "confirmed", "website": "https://alexeagle.co.uk", "description": "London tastemaker label rooted in menswear influences, with a concept store that doubles as a fashion destination."}, {"brand": "TWP", "category": "Fashion", "subCategory": "Shirting", "country": "USA", "cityHub": "New York", "aesthetic": ["Menswear-Inspired", "Tailoring", "Effortless"], "priceTier": "High", "coolGirlScore": 8, "confidence": "confirmed", "website": "https://twpclothing.com", "description": "NYC tailoring by Trish West Coephound — sharp but relaxed silhouettes, manufactured in the US with Italian fabrics."}, {"brand": "Esse Studios", "category": "Fashion", "subCategory": "Essentials", "country": "Australia", "cityHub": "Melbourne", "aesthetic": ["Minimalist", "Quiet Luxury", "Architectural"], "priceTier": "Mid-High", "coolGirlScore": 8, "confidence": "confirmed", "website": "https://essestudios.com", "description": "Australian lifestyle brand by Charlotte Higgs, releasing capsule editions instead of seasonal drops. A Leandra Medine Cohen favorite."}, {"brand": "Rue Sophie", "category": "Fashion", "subCategory": "Tailoring", "country": "USA", "cityHub": "Los Angeles", "aesthetic": ["Polished", "Modern", "Sustainable"], "priceTier": "Mid", "coolGirlScore": 7, "confidence": "confirmed", "website": "https://ruesophie.com", "description": "LA-based minimalist label focused on foundational pieces for women always moving — quiet luxury without the price point."}, {"brand": "Laoli", "category": "Jewelry", "subCategory": "Fine Jewelry", "country": "France", "cityHub": "Paris", "aesthetic": ["Heirloom", "Romantic", "Artisanal"], "priceTier": "Mid-High", "coolGirlScore": 7, "confidence": "confirmed", "website": "https://laoli.com", "description": "Paris-based jewelry by an Argentine designer — recycled gold, organic pearls, puka beads. Worn like a second skin."}, {"brand": "Alfie Paris", "category": "Fashion", "subCategory": "Tailoring", "country": "France", "cityHub": "Paris", "aesthetic": ["Parisian", "90s", "Romantic"], "priceTier": "Mid-High", "coolGirlScore": 9, "confidence": "confirmed", "website": "https://alfieparis.com", "description": "Parisian label leaning into 90s minimalism, working exclusively with high-end deadstock couture fabrics."}, {"brand": "Emi Mess", "category": "Fashion", "subCategory": "Tailoring", "country": "France", "cityHub": "Paris", "aesthetic": ["Parisian", "Minimalist", "Editorial"], "priceTier": "Mid-High", "coolGirlScore": 9, "confidence": "confirmed", "website": "https://emimess.com", "description": "All the cool girls in Paris wear Emi Mess. The Avit pants are a Leandra Medine Cohen favorite."}, {"brand": "Chava Studio", "category": "Fashion", "subCategory": "Ready-to-Wear", "country": "Mexico", "cityHub": "Mexico City", "aesthetic": ["Sculptural", "Minimalist", "Modern"], "priceTier": "Mid-High", "coolGirlScore": 6, "confidence": "confirmed", "website": "https://chavastudio.com", "description": "Mexico City-based modern ready-to-wear label known for sculptural silhouettes and minimalist styling."}, {"brand": "Ravn Jewelry", "category": "Jewelry", "subCategory": "Statement", "country": "Denmark", "cityHub": "Copenhagen", "aesthetic": ["Scandinavian", "Statement", "Modern"], "priceTier": "Mid-High", "coolGirlScore": 6, "confidence": "inferred", "website": "https://ravnjewelry.com", "description": "Jewelry label offering understated statement pieces with a refined modern edge."}, {"brand": "Lou Lou de Saison", "category": "Fashion", "subCategory": "Essentials", "country": "France", "cityHub": "Paris", "aesthetic": ["Parisian", "Quiet Luxury", "Effortless"], "priceTier": "Mid-High", "coolGirlScore": 8, "confidence": "confirmed", "website": "https://louloudesaison.com", "description": "French brand giving strong Toteme energy. An Angela Fink staple, with ready-to-wear, bags, and shoes."}, {"brand": "Emme Parsons", "category": "Footwear", "subCategory": "Sandals", "country": "USA", "cityHub": "Los Angeles", "aesthetic": ["Minimalist", "Sophisticated", "Quiet Luxury"], "priceTier": "High", "coolGirlScore": 8, "confidence": "inferred", "website": "https://emmeparsons.com", "description": "Luxury footwear — kitten heels that are shockingly comfortable, plus beautiful sandals and loafers."}, {"brand": "Cordera", "category": "Fashion", "subCategory": "Knitwear", "country": "Spain", "cityHub": "Barcelona", "aesthetic": ["Slow Fashion", "Tailoring", "Relaxed"], "priceTier": "Mid-High", "coolGirlScore": 8, "confidence": "confirmed", "website": "https://cordera.es", "description": "Spanish ready-to-wear brand celebrated for timeless knitwear and standout beaded mini bags."}, {"brand": "Kallmeyer", "category": "Fashion", "subCategory": "Tailoring", "country": "USA", "cityHub": "New York", "aesthetic": ["Tailoring", "Menswear-Inspired", "Sophisticated"], "priceTier": "High", "coolGirlScore": 8, "confidence": "confirmed", "website": "https://kallmeyer.nyc", "description": "NYC label blending masculine tailoring with feminine sophistication and modern ease."}, {"brand": "Bode", "category": "Fashion", "subCategory": "Heritage", "country": "USA", "cityHub": "New York", "aesthetic": ["Vintage-Inspired", "Heritage", "Artisanal"], "priceTier": "High", "coolGirlScore": 10, "confidence": "confirmed", "website": "https://bode.com", "description": "NYC label by Emily Bode, known for one-of-a-kind vintage-inspired garments and handcrafted storytelling."}, {"brand": "Savette", "category": "Accessories", "subCategory": "Handbags", "country": "USA", "cityHub": "New York", "aesthetic": ["Architectural", "Quiet Luxury", "Refined"], "priceTier": "High", "coolGirlScore": 10, "confidence": "confirmed", "website": "https://savette.com", "description": "NYC handbag brand recognized for clean lines, architectural silhouettes, and understated elegance."}, {"brand": "Tove", "category": "Fashion", "subCategory": "Eveningwear", "country": "UK", "cityHub": "London", "aesthetic": ["Sculptural", "Quiet Luxury", "Editorial"], "priceTier": "High", "coolGirlScore": 9, "confidence": "confirmed", "website": "https://tove-studio.com", "description": "London label that feels like Khaite meets Toteme meets The Row — minimal, elevated, with personality."}, {"brand": "Juju Vera", "category": "Jewelry", "subCategory": "Statement", "country": "USA", "cityHub": "New York", "aesthetic": ["Vintage-Inspired", "Statement", "Glamorous"], "priceTier": "High", "coolGirlScore": 9, "confidence": "confirmed", "website": "https://jujuvera.com", "description": "NYC jewelry pulling heavily from vintage inspiration. Statement pieces that still feel wearable."}, {"brand": "Julietta", "category": "Fashion", "subCategory": "Ready-to-Wear", "country": "USA", "cityHub": "New York", "aesthetic": ["Romantic", "Playful", "Downtown"], "priceTier": "Mid-High", "coolGirlScore": 7, "confidence": "confirmed", "website": "https://julietta.nyc", "description": "Playful NYC ready-to-wear blending romantic details with downtown-cool styling."}, {"brand": "Harris Tapper", "category": "Fashion", "subCategory": "Tailoring", "country": "New Zealand", "cityHub": "Auckland", "aesthetic": ["Sleek", "Modern", "Feminine"], "priceTier": "Mid-High", "coolGirlScore": 7, "confidence": "inferred", "website": "https://harristapper.com", "description": "New Zealand label celebrated for sleek tailoring, clean lines, and modern femininity."}, {"brand": "La Fuori", "category": "Fashion", "subCategory": "Resortwear", "country": "Italy", "cityHub": null, "aesthetic": ["Mediterranean", "Vacation", "Effortless"], "priceTier": "Mid-High", "coolGirlScore": 7, "confidence": "inferred", "website": "https://lafuori.com", "description": "Luxury resortwear brand inspired by Mediterranean travel and effortless vacation dressing."}, {"brand": "Haikure", "category": "Denim", "subCategory": "Premium Denim", "country": "Italy", "cityHub": "Florence", "aesthetic": ["Sustainable", "Quiet Luxury", "Refined"], "priceTier": "Mid-High", "coolGirlScore": 6, "confidence": "inferred", "website": "https://haikure.com", "description": "Italian denim label focused on sustainable production and elevated everyday jeans."}, {"brand": "Soeur", "category": "Fashion", "subCategory": "Essentials", "country": "France", "cityHub": "Paris", "aesthetic": ["Parisian", "Quiet Luxury", "Effortless"], "priceTier": "Mid-High", "coolGirlScore": 8, "confidence": "confirmed", "website": "https://soeurl.fr", "description": "French label known for understated Parisian dressing and timeless wardrobe staples."}, {"brand": "Izie", "category": "Fashion", "subCategory": "Essentials", "country": "USA", "cityHub": null, "aesthetic": ["Minimalist", "Sleek", "Modern"], "priceTier": "Mid", "coolGirlScore": 5, "confidence": "inferred", "website": "https://izie.co", "description": "Minimal fashion label offering sleek silhouettes and modern styling essentials."}, {"brand": "Ayllon", "category": "Fashion", "subCategory": "Tailoring", "country": "Spain", "cityHub": "Madrid", "aesthetic": ["Minimalist", "Tailoring", "Sophisticated"], "priceTier": "Mid-High", "coolGirlScore": 6, "confidence": "inferred", "website": "https://ayllon.es", "description": "Spanish brand blending sophisticated simplicity with elevated tailoring and clean lines."}, {"brand": "Paloma Wool", "category": "Fashion", "subCategory": "Ready-to-Wear", "country": "Spain", "cityHub": "Barcelona", "aesthetic": ["Playful", "Art", "Creative"], "priceTier": "Mid-High", "coolGirlScore": 9, "confidence": "confirmed", "website": "https://palomawool.com", "description": "Barcelona-based cult label merging art, fashion, and playful creative expression."}, {"brand": "Sara Cristina", "category": "Swim", "subCategory": "Resortwear", "country": "USA", "cityHub": null, "aesthetic": ["Artisanal", "Refined", "Mediterranean"], "priceTier": "Mid-High", "coolGirlScore": 7, "confidence": "inferred", "website": "https://saracristina.com", "description": "Luxury swimwear and resortwear label focused on refined silhouettes and artisanal details."}, {"brand": "Siedres", "category": "Fashion", "subCategory": "Resortwear", "country": "Turkey", "cityHub": "Istanbul", "aesthetic": ["Playful", "Vacation", "Colorful"], "priceTier": "Mid", "coolGirlScore": 6, "confidence": "inferred", "website": "https://siedres.com", "description": "Turkish fashion label known for colorful prints, vacation-ready dressing, and playful styling."}, {"brand": "Metier", "category": "Accessories", "subCategory": "Travel", "country": "UK", "cityHub": "London", "aesthetic": ["Quiet Luxury", "Heritage", "Refined"], "priceTier": "High", "coolGirlScore": 9, "confidence": "confirmed", "website": "https://metier.com", "description": "London-based luxury accessories and travel brand, impeccable craftsmanship and timeless design."}, {"brand": "Co", "category": "Fashion", "subCategory": "Essentials", "country": "USA", "cityHub": "Los Angeles", "aesthetic": ["Quiet Luxury", "Minimalist", "Sophisticated"], "priceTier": "High", "coolGirlScore": 7, "confidence": "confirmed", "website": "https://co-collections.com", "description": "LA minimal luxury brand focused on sophisticated silhouettes and elevated everyday essentials."}, {"brand": "Guizio", "category": "Fashion", "subCategory": "Ready-to-Wear", "country": "USA", "cityHub": "New York", "aesthetic": ["Downtown", "Trend-Forward", "Edgy"], "priceTier": "Mid", "coolGirlScore": 7, "confidence": "confirmed", "website": "https://guizioworldwide.com", "description": "Downtown NYC label blending edgy femininity with trend-forward styling."}, {"brand": "Merma Earth", "category": "Fashion", "subCategory": "Accessories", "country": "USA", "cityHub": null, "aesthetic": ["Artisanal", "Earthy", "Handmade"], "priceTier": "Mid", "coolGirlScore": 6, "confidence": "inferred", "website": "https://mermaearth.com", "description": "Artisan-inspired fashion and accessories label rooted in earthy textures and handmade aesthetics."}, {"brand": "Tigra Tigra", "category": "Fashion", "subCategory": "Ready-to-Wear", "country": "USA", "cityHub": "New York", "aesthetic": ["Playful", "Editorial", "Bold"], "priceTier": "Mid-High", "coolGirlScore": 7, "confidence": "inferred", "website": "https://tigratigra.com", "description": "Emerging label known for bold styling, playful silhouettes, and cool-girl energy."}, {"brand": "St. Agni", "category": "Fashion", "subCategory": "Essentials", "country": "Australia", "cityHub": "Byron Bay", "aesthetic": ["Minimalist", "Quiet Luxury", "Neutral"], "priceTier": "Mid-High", "coolGirlScore": 8, "confidence": "confirmed", "website": "https://st-agni.com", "description": "Australian minimalist label celebrated for refined neutrals, tailoring, and elevated basics."}, {"brand": "Eliou", "category": "Jewelry", "subCategory": "Layered", "country": "USA", "cityHub": "New York", "aesthetic": ["Playful", "Nostalgic", "Trend-Forward"], "priceTier": "Mid", "coolGirlScore": 7, "confidence": "inferred", "website": "https://eliou.com", "description": "Playful jewelry and accessories brand blending nostalgic elements with fashion-forward styling."}, {"brand": "Gimaguas", "category": "Fashion", "subCategory": "Knitwear", "country": "Spain", "cityHub": "Barcelona", "aesthetic": ["Eclectic", "Vacation", "Playful"], "priceTier": "Mid", "coolGirlScore": 8, "confidence": "confirmed", "website": "https://gimaguas.com", "description": "Barcelona-based cult label loved for eclectic styling, knitwear, and vacation-inspired dressing."}, {"brand": "The Park", "category": "Fashion", "subCategory": "Essentials", "country": "USA", "cityHub": "Los Angeles", "aesthetic": ["Minimalist", "Effortless", "Chic"], "priceTier": "Mid-High", "coolGirlScore": 6, "confidence": "confirmed", "website": "https://theparklabel.com", "description": "Founded in 2024 by NYC native Sarah Bonello (now LA-based) — chic, flattering staples that make simplicity feel like a statement."}, {"brand": "My Mum Made It", "category": "Fashion", "subCategory": "Resortwear", "country": "Australia", "cityHub": "Sydney", "aesthetic": ["Playful", "Vacation", "Trend-Forward"], "priceTier": "Mid", "coolGirlScore": 7, "confidence": "inferred", "website": "https://mymummadeit.net", "description": "Australian label known for playful, trend-forward pieces and cool-girl vacation styling."}, {"brand": "Rohe", "category": "Fashion", "subCategory": "Tailoring", "country": "Netherlands", "cityHub": "Amsterdam", "aesthetic": ["Quiet Luxury", "Tailoring", "Sophisticated"], "priceTier": "High", "coolGirlScore": 9, "confidence": "confirmed", "website": "https://roheframes.com", "description": "Amsterdam-based luxury label celebrated for sharp tailoring and understated sophistication."}, {"brand": "Agmes", "category": "Jewelry", "subCategory": "Sculptural", "country": "USA", "cityHub": "New York", "aesthetic": ["Sculptural", "Heirloom", "Modern"], "priceTier": "High", "coolGirlScore": 9, "confidence": "confirmed", "website": "https://agmesnyc.com", "description": "NYC jewelry brand known for sculptural silver pieces and modern heirloom aesthetics."}, {"brand": "Boden", "category": "Fashion", "subCategory": "Ready-to-Wear", "country": "UK", "cityHub": "London", "aesthetic": ["Playful", "Colorful", "Approachable"], "priceTier": "Mid", "coolGirlScore": 4, "confidence": "confirmed", "website": "https://boden.com", "description": "British fashion brand blending playful color, timeless tailoring, and approachable sophistication."}, {"brand": "Renata Q", "category": "Fashion", "subCategory": "Ready-to-Wear", "country": "USA", "cityHub": null, "aesthetic": ["Polished", "Modern", "Feminine"], "priceTier": "Mid-High", "coolGirlScore": 6, "confidence": "inferred", "website": "https://renataq.com", "description": "Emerging womenswear label with polished silhouettes and elevated styling."}, {"brand": "Vertigo", "category": "Fashion", "subCategory": "Ready-to-Wear", "country": "France", "cityHub": "Paris", "aesthetic": ["Sleek", "Modern", "Editorial"], "priceTier": "Mid", "coolGirlScore": 5, "confidence": "inferred", "website": "https://vertigo.com", "description": "Contemporary fashion label known for sleek, fashion-forward dressing."}, {"brand": "La Veste", "category": "Fashion", "subCategory": "Tailoring", "country": "Spain", "cityHub": "Madrid", "aesthetic": ["Playful", "Bold", "Statement"], "priceTier": "Mid", "coolGirlScore": 7, "confidence": "inferred", "website": "https://laveste.com", "description": "Playful Spanish fashion brand celebrated for bold prints and statement tailoring."}, {"brand": "Cou Cou", "category": "Lingerie", "subCategory": "Intimates", "country": "UK", "cityHub": "London", "aesthetic": ["Vintage-Inspired", "Feminine", "Romantic"], "priceTier": "Mid", "coolGirlScore": 7, "confidence": "confirmed", "website": "https://coucouintimates.com", "description": "Cult intimates and basics brand known for feminine essentials and vintage-inspired styling."}, {"brand": "Maria de la Orden", "category": "Fashion", "subCategory": "Ready-to-Wear", "country": "France", "cityHub": "Paris", "aesthetic": ["Parisian", "Romantic", "Colorful"], "priceTier": "Mid-High", "coolGirlScore": 7, "confidence": "confirmed", "website": "https://mariadelaordenshop.com", "description": "Paris-based label blending romantic silhouettes with colorful European styling."}, {"brand": "Par & Escala", "category": "Fashion", "subCategory": "Essentials", "country": "Spain", "cityHub": null, "aesthetic": ["Minimalist", "Quiet Luxury", "Polished"], "priceTier": "Mid-High", "coolGirlScore": 6, "confidence": "inferred", "website": "https://parescala.com", "description": "Under-the-radar label focused on minimalist dressing and elevated essentials."}, {"brand": "Maison Cleo", "category": "Fashion", "subCategory": "Shirting", "country": "France", "cityHub": "Roubaix", "aesthetic": ["Parisian", "Romantic", "Artisanal"], "priceTier": "High", "coolGirlScore": 9, "confidence": "confirmed", "website": "https://maisoncleo.com", "description": "French made-to-order label beloved for romantic blouses and handcrafted production."}, {"brand": "TL 180", "category": "Accessories", "subCategory": "Handbags", "country": "Italy", "cityHub": "Milan", "aesthetic": ["Playful", "Architectural", "Colorful"], "priceTier": "Mid-High", "coolGirlScore": 7, "confidence": "inferred", "website": "https://tl-180.com", "description": "Italian handbag label known for playful color combinations and architectural shapes."}, {"brand": "Fruity Booty", "category": "Lingerie", "subCategory": "Lingerie", "country": "UK", "cityHub": "London", "aesthetic": ["Playful", "Downtown", "Cool"], "priceTier": "Mid", "coolGirlScore": 7, "confidence": "confirmed", "website": "https://fruitybooty.co.uk", "description": "London-based lingerie and loungewear brand with playful styling and cool-girl appeal."}, {"brand": "The Garment", "category": "Fashion", "subCategory": "Tailoring", "country": "Denmark", "cityHub": "Copenhagen", "aesthetic": ["Scandinavian", "Minimalist", "Tailoring"], "priceTier": "Mid-High", "coolGirlScore": 8, "confidence": "confirmed", "website": "https://thegarmentcopenhagen.com", "description": "Copenhagen label centered around timeless tailoring and Scandinavian minimalism."}, {"brand": "Pura Utz", "category": "Accessories", "subCategory": "Handbags", "country": "Denmark", "cityHub": "Copenhagen", "aesthetic": ["Artisanal", "Colorful", "Handmade"], "priceTier": "Mid", "coolGirlScore": 7, "confidence": "confirmed", "website": "https://purautz.com", "description": "Danish-Guatemalan accessories brand celebrated for handcrafted beaded bags."}, {"brand": "Esthe Clothing", "category": "Fashion", "subCategory": "Essentials", "country": "Greece", "cityHub": "Thessaloniki", "aesthetic": ["Minimalist", "Relaxed", "Elevated Essentials"], "priceTier": "Mid", "coolGirlScore": 5, "confidence": "confirmed", "website": "https://estheclothing.com", "description": "Thessaloniki-based label offering elevated basics and relaxed minimalist ready-to-wear."}, {"brand": "Pastiche", "category": "Fashion", "subCategory": "Ready-to-Wear", "country": "Uruguay", "cityHub": "Montevideo", "aesthetic": ["Whimsical", "Unisex", "Fluid"], "priceTier": "Mid", "coolGirlScore": 6, "confidence": "confirmed", "website": "https://pastichebrand.com", "description": "Montevideo-based fashion house by sisters Lucia and Florencia Ottonello — fluid, unisex silhouettes with whimsical detailing."}, {"brand": "Shannon Bond", "category": "Jewelry", "subCategory": "Sculptural", "country": "USA", "cityHub": null, "aesthetic": ["Sculptural", "Heirloom", "Organic"], "priceTier": "Mid-High", "coolGirlScore": 7, "confidence": "inferred", "website": "https://shannonbond.com", "description": "Jewelry designer creating organic, sculptural pieces with a modern heirloom feel."}, {"brand": "Studio Amelia", "category": "Footwear", "subCategory": "Heels", "country": "Australia", "cityHub": "Sydney", "aesthetic": ["Minimalist", "Sleek", "Modern"], "priceTier": "Mid-High", "coolGirlScore": 7, "confidence": "confirmed", "website": "https://studioamelia.co", "description": "Australian footwear and accessories label known for minimalist heels and sleek essentials."}, {"brand": "Etnodim", "category": "Fashion", "subCategory": "Heritage", "country": "Ukraine", "cityHub": "Kyiv", "aesthetic": ["Heritage", "Artisanal", "Embroidery"], "priceTier": "Mid", "coolGirlScore": 7, "confidence": "inferred", "website": "https://etnodim.com", "description": "Ukrainian fashion and accessories label blending traditional embroidery with modern silhouettes."}];
+window.addEventListener('error', function(e) {
+  var b = document.getElementById('error-banner');
+  if (b) { b.style.display = 'block'; b.textContent = 'Error: ' + (e.message || 'unknown') + ' — ' + (e.filename || ''); }
+});
+
+// Loader gate — confirms all CDN libraries loaded before rendering
+window.addEventListener('load', function() {
+  setTimeout(function() {
+    var missing = [];
+    if (typeof React === 'undefined') missing.push('React');
+    if (typeof ReactDOM === 'undefined') missing.push('ReactDOM');
+    if (typeof PropTypes === 'undefined') missing.push('PropTypes');
+    if (typeof Recharts === 'undefined') missing.push('Recharts');
+    if (typeof Babel === 'undefined') missing.push('Babel');
+    if (missing.length) {
+      var b = document.getElementById('error-banner');
+      if (b) { b.style.display = 'block'; b.textContent = 'A required library failed to load: ' + missing.join(', ') + '. This dashboard needs internet on first load to pull libraries from a CDN. Check connection, ad blockers, or try Chrome/Firefox.'; }
+      var l = document.getElementById('loading');
+      if (l) { l.textContent = 'Could not load — see banner above.'; }
+    }
+  }, 100);
+});
+</script>
+
+<!-- APP SCRIPT — Babel JSX -->
+<script type="text/babel" data-presets="react">
+const { useState, useMemo } = React;
+const {
+  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
+  Cell, ScatterChart, Scatter, ZAxis, Legend, Treemap
+} = Recharts;
+
+const BRANDS = window.BRANDS_DATA;
+
+const PALETTE = {
+  ink: '#111111', inkSoft: '#2A2A2A',
+  muted: '#6B6B6B', mutedSoft: '#9A9A9A',
+  line: '#111111', lineSoft: '#E8E8E8',
+  tint: '#F7F4F1', paper: '#FFFFFF',
+  burgundy: '#7C1E2C', burgundyDeep: '#5C1620', burgundySoft: '#9A2E3F',
+  // Grayscale tonal range + burgundy accent
+  g1: '#111111', g2: '#2A2A2A', g3: '#4D4D4D', g4: '#6B6B6B',
+  g5: '#9A9A9A', g6: '#BFBFBF', g7: '#D9D9D9', g8: '#EAEAEA'
+};
+const CHART_COLORS = [
+  PALETTE.ink, PALETTE.burgundy, PALETTE.g2, PALETTE.burgundySoft,
+  PALETTE.g3, PALETTE.g4, PALETTE.g5, PALETTE.g6, PALETTE.g7
+];
+const PRICE_ORDER = ['Mid', 'Mid-High', 'High'];
+
+function generateInsights(brands) {
+  if (brands.length === 0) return {};
+  const byCountry = {}, byAesthetic = {}, byCity = {}, byPrice = {Mid:0,'Mid-High':0,High:0};
+  brands.forEach(b => {
+    if (b.country && b.country !== 'Unknown') byCountry[b.country] = (byCountry[b.country]||0)+1;
+    if (b.cityHub) byCity[b.cityHub] = (byCity[b.cityHub]||0)+1;
+    byPrice[b.priceTier] = (byPrice[b.priceTier]||0)+1;
+    (b.aesthetic||[]).forEach(a => byAesthetic[a] = (byAesthetic[a]||0)+1);
+  });
+  const topCountries = Object.entries(byCountry).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  const topA = Object.entries(byAesthetic).sort((a,b)=>b[1]-a[1])[0];
+  const secondA = Object.entries(byAesthetic).sort((a,b)=>b[1]-a[1])[1];
+  const jewelryBrands = brands.filter(b=>b.category==='Jewelry');
+  const jewelryAvg = jewelryBrands.length ? jewelryBrands.reduce((s,b)=>s+b.coolGirlScore,0)/jewelryBrands.length : 0;
+  const overallAvg = brands.reduce((s,b)=>s+b.coolGirlScore,0)/brands.length;
+  const highPct = Math.round((byPrice.High/brands.length)*100);
+  return {
+    countries: topCountries.length >= 2
+      ? `${topCountries[0][0]} and ${topCountries[1][0]} carry the list, but the quiet surprise is how much of the cool-girl wardrobe is now coming out of ${topCountries[2] ? topCountries[2][0] : 'Copenhagen'} and Sydney.`
+      : "Geography is the underrated filter — taste travels faster than trend.",
+    aesthetic: topA ? `"${topA[0]}" is the dominant aesthetic across the list, but ${secondA ? '"'+secondA[0]+'"' : 'playful'} is gaining ground — quietly.` : "",
+    jewelry: jewelryAvg > overallAvg
+      ? `Jewelry scores the highest on the cool-girl index — handmade, heirloom, and sculptural is where taste is going.`
+      : `The score curve is flatter than expected — no single category running away with it.`,
+    price: `${highPct}% of the list sits in the high tier. Cool-girl shopping has quietly stopped being a budget exercise.`,
+    cityHub: Object.keys(byCity).length > 0
+      ? `Paris, New York, and London still anchor the list, but Sydney and Copenhagen are doing more work than you'd think.`
+      : `City hubs are scattered — taste is decentralizing.`,
+    score: `Average cool-girl score: ${overallAvg.toFixed(1)} out of 10. The ceiling is reserved for brands you have to know to know.`,
+    closing: `What all of these have in common is a point of view. They're not trying to appeal to everyone — that's exactly what makes them special.`
+  };
+}
+
+function KPI({ value, label, sublabel }) {
+  return (
+    <div className="text-center px-4 py-10" style={{borderRight: '1px solid #E8E8E8'}}>
+      <div className="small-caps mb-3">{label}</div>
+      <div className="number-display">{value}</div>
+      {sublabel && <div className="serif italic mt-3" style={{fontSize: '14px', color: '#6B6B6B'}}>{sublabel}</div>}
+    </div>
+  );
+}
+
+function SectionHeader({ number, title, subtitle }) {
+  return (
+    <div className="mb-8 pt-4">
+      <div className="flex items-baseline gap-4 mb-4">
+        <span className="serif burgundy-accent" style={{fontSize: '32px', fontWeight: 500, fontStyle: 'italic', letterSpacing: '0.02em'}}>{number}</span>
+        <div className="small-caps burgundy-accent">The Section</div>
+        <div className="flex-1" style={{height:'1px', background:'#111111'}}></div>
+      </div>
+      <h2 className="display" style={{fontSize: 'clamp(2rem, 4.5vw, 3.2rem)', fontWeight: 700, lineHeight: 1.0}}>{title}</h2>
+      {subtitle && <p className="serif italic mt-3" style={{color: '#2A2A2A', fontSize: '17px', lineHeight: 1.4}}>{subtitle}</p>}
+    </div>
+  );
+}
+
+function ChartCard({ title, insight, children, height }) {
+  return (
+    <div className="p-6" style={{borderTop: '1px solid #111111', background:'#FFFFFF'}}>
+      <div className="small-caps mb-4">{title}</div>
+      <div style={{height: height || 320}}>{children}</div>
+      {insight && <div className="insight mt-4">{insight}</div>}
+    </div>
+  );
+}
+
+function FilterGroup({ label, options, selected, onToggle }) {
+  if (!options.length) return null;
+  return (
+    <div>
+      <div className="small-caps mb-2">{label}</div>
+      <div className="flex flex-wrap gap-1.5">
+        {options.map(opt => (
+          <span key={opt} className={'chip ' + (selected.includes(opt) ? 'active' : '')} onClick={() => onToggle(opt)}>{opt}</span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const CustomTooltip = ({ active, payload, label }) => {
+  if (!active || !payload || !payload.length) return null;
+  return (
+    <div style={{background: '#FFFFFF', border: '1px solid #111111', padding: '8px 12px', fontSize: 12}}>
+      <div style={{fontWeight: 500, marginBottom: 4}}>{label}</div>
+      {payload.map((p, i) => (
+        <div key={i} style={{color: p.color || '#2A2A2A'}}>{p.name}: <span style={{fontWeight: 500}}>{p.value}</span></div>
+      ))}
+    </div>
+  );
+};
+
+function Dashboard() {
+  const [filters, setFilters] = useState({
+    categories: [], countries: [], cities: [], aesthetics: [], priceTiers: [],
+    scoreMin: 1, scoreMax: 10, search: ''
+  });
+  const [surprise, setSurprise] = useState(null);
+  const [sortBy, setSortBy] = useState({ key: 'brand', dir: 'asc' });
+  const [recommendBrand, setRecommendBrand] = useState('');
+
+  const allCategories = useMemo(() => Array.from(new Set(BRANDS.map(b => b.category))).sort(), []);
+  const allCountries = useMemo(() => Array.from(new Set(BRANDS.map(b => b.country).filter(c => c !== 'Unknown'))).sort(), []);
+  const allCities = useMemo(() => Array.from(new Set(BRANDS.map(b => b.cityHub).filter(Boolean))).sort(), []);
+  const allAesthetics = useMemo(() => Array.from(new Set(BRANDS.flatMap(b => b.aesthetic || []))).sort(), []);
+
+  const filtered = useMemo(() => {
+    return BRANDS.filter(b => {
+      if (filters.categories.length && !filters.categories.includes(b.category)) return false;
+      if (filters.countries.length && !filters.countries.includes(b.country)) return false;
+      if (filters.cities.length && !filters.cities.includes(b.cityHub)) return false;
+      if (filters.priceTiers.length && !filters.priceTiers.includes(b.priceTier)) return false;
+      if (filters.aesthetics.length && !filters.aesthetics.some(a => (b.aesthetic || []).includes(a))) return false;
+      if (b.coolGirlScore < filters.scoreMin || b.coolGirlScore > filters.scoreMax) return false;
+      if (filters.search) {
+        const s = filters.search.toLowerCase();
+        const hay = (b.brand + ' ' + b.category + ' ' + b.country + ' ' + (b.cityHub||'') + ' ' + (b.aesthetic||[]).join(' ') + ' ' + b.description).toLowerCase();
+        if (!hay.includes(s)) return false;
+      }
+      return true;
+    });
+  }, [filters]);
+
+  const insights = useMemo(() => generateInsights(filtered), [filtered]);
+
+  const byCategoryData = useMemo(() => {
+    const m = {};
+    filtered.forEach(b => m[b.category] = (m[b.category]||0)+1);
+    return Object.entries(m).map(([name, value]) => ({name, value})).sort((a,b)=>b.value-a.value);
+  }, [filtered]);
+
+  const byCountryData = useMemo(() => {
+    const m = {};
+    filtered.forEach(b => { if (b.country !== 'Unknown') m[b.country] = (m[b.country]||0)+1; });
+    return Object.entries(m).map(([name, value]) => ({name, value})).sort((a,b)=>b.value-a.value);
+  }, [filtered]);
+
+  const cityBubbleData = useMemo(() => {
+    const m = {};
+    filtered.forEach(b => { if (b.cityHub) m[b.cityHub] = (m[b.cityHub]||0)+1; });
+    return Object.entries(m).map(([name, value], i) => ({
+      name, value, count: value,
+      x: (i % 4) * 25 + 12, y: Math.floor(i / 4) * 25 + 12, z: value * 100
+    })).sort((a,b)=>b.value-a.value);
+  }, [filtered]);
+
+  const aestheticData = useMemo(() => {
+    const m = {};
+    filtered.forEach(b => (b.aesthetic||[]).forEach(a => m[a] = (m[a]||0)+1));
+    return Object.entries(m).map(([name, value]) => ({name, value})).sort((a,b)=>b.value-a.value).slice(0, 14);
+  }, [filtered]);
+
+  const subCategoryData = useMemo(() => {
+    const m = {};
+    filtered.forEach(b => {
+      const key = b.category + ' \u00b7 ' + b.subCategory;
+      m[key] = (m[key]||0)+1;
+    });
+    return Object.entries(m).map(([name, value]) => ({name, size: value})).sort((a,b)=>b.size-a.size).slice(0, 16);
+  }, [filtered]);
+
+  const priceByCategoryData = useMemo(() => {
+    const m = {};
+    filtered.forEach(b => {
+      if (!m[b.category]) m[b.category] = {name: b.category, Mid: 0, 'Mid-High': 0, High: 0};
+      m[b.category][b.priceTier] = (m[b.category][b.priceTier]||0)+1;
+    });
+    return Object.values(m).sort((a,b) => (b.Mid+b['Mid-High']+b.High) - (a.Mid+a['Mid-High']+a.High));
+  }, [filtered]);
+
+  const scoreDistData = useMemo(() => {
+    const m = {};
+    for (let i = 1; i <= 10; i++) m[i] = 0;
+    filtered.forEach(b => m[b.coolGirlScore] = (m[b.coolGirlScore]||0)+1);
+    return Object.entries(m).map(([score, count]) => ({score: String(score), count}));
+  }, [filtered]);
+
+  const scatterData = useMemo(() => filtered.map(b => ({
+    x: b.coolGirlScore, y: PRICE_ORDER.indexOf(b.priceTier) + 1,
+    brand: b.brand, category: b.category, description: b.description, website: b.website
+  })), [filtered]);
+
+  const topPicks = useMemo(() => {
+    return filtered.slice().sort((a,b) => b.coolGirlScore - a.coolGirlScore || a.brand.localeCompare(b.brand)).slice(0, 10);
+  }, [filtered]);
+
+  const recommendations = useMemo(() => {
+    if (!recommendBrand) return [];
+    const source = BRANDS.find(b => b.brand === recommendBrand);
+    if (!source) return [];
+    const scored = BRANDS.filter(b => b.brand !== recommendBrand).map(b => {
+      let score = 0;
+      if (b.category === source.category) score += 3;
+      const sa = (source.aesthetic||[]).filter(a => (b.aesthetic||[]).includes(a)).length;
+      score += sa * 2;
+      if (b.priceTier === source.priceTier) score += 1;
+      if (b.country === source.country) score += 1;
+      return {brand: b, score};
+    });
+    return scored.sort((a,b)=>b.score-a.score).slice(0, 3).map(r => r.brand);
+  }, [recommendBrand]);
+
+  const sortedTable = useMemo(() => {
+    return filtered.slice().sort((a,b) => {
+      const av = a[sortBy.key], bv = b[sortBy.key];
+      if (typeof av === 'string') return sortBy.dir === 'asc' ? av.localeCompare(bv) : bv.localeCompare(av);
+      return sortBy.dir === 'asc' ? av - bv : bv - av;
+    });
+  }, [filtered, sortBy]);
+
+  const toggleFilter = (key, value) => setFilters(f => ({
+    ...f,
+    [key]: f[key].includes(value) ? f[key].filter(v => v !== value) : [...f[key], value]
+  }));
+  const resetFilters = () => setFilters({categories:[],countries:[],cities:[],aesthetics:[],priceTiers:[],scoreMin:1,scoreMax:10,search:''});
+  const surpriseMe = () => {
+    const pool = filtered.length ? filtered : BRANDS;
+    setSurprise(pool[Math.floor(Math.random() * pool.length)]);
+  };
+
+  const total = filtered.length;
+  const cats = new Set(filtered.map(b => b.category)).size;
+  const countries = new Set(filtered.map(b => b.country).filter(c => c !== 'Unknown')).size;
+  const avgScore = total ? (filtered.reduce((s,b)=>s+b.coolGirlScore,0)/total).toFixed(1) : '0.0';
+  const highTierPct = total ? Math.round(filtered.filter(b => b.priceTier === 'High').length / total * 100) : 0;
+
+  const totalActiveFilters = filters.categories.length + filters.countries.length + filters.cities.length + filters.aesthetics.length + filters.priceTiers.length + (filters.search ? 1 : 0) + (filters.scoreMin > 1 || filters.scoreMax < 10 ? 1 : 0);
+
+  const catColors = {
+    Fashion: PALETTE.ink, Jewelry: PALETTE.burgundy, Footwear: PALETTE.g3,
+    Accessories: PALETTE.g2, Denim: PALETTE.g4, Vintage: PALETTE.burgundySoft,
+    Swim: PALETTE.g5, Eyewear: PALETTE.g4, Lingerie: PALETTE.g5
+  };
+
+  return (
+    <div className="min-h-screen">
+      <header>
+        {/* Top utility bar — burgundy on white */}
+        <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between" style={{borderBottom: '1px solid #111111'}}>
+          <div className="small-caps burgundy-accent">Vol. 1 · No. 001</div>
+          <div className="small-caps hidden md:block">An Editorial Dashboard</div>
+          <div className="small-caps burgundy-accent">May 2026</div>
+        </div>
+
+        {/* Masthead — the actual katie's edit wordmark, burgundy banner */}
+        <div style={{background: '#7C1E2C', color: '#FFFFFF'}}>
+          <div className="max-w-7xl mx-auto px-6 py-14 md:py-20 text-center">
+            <h1 className="display" style={{fontSize: 'clamp(4rem, 13vw, 9rem)', color: '#FFFFFF', display:'inline-flex', alignItems:'baseline', gap: '0.05em', lineHeight: 0.9}}>
+              <span>katie's</span>
+              <span style={{color:'#FFFFFF', opacity: 0.85}}>*</span>
+              <span className="edit-highlight" style={{display:'inline-block', lineHeight: 0.9}}>edit</span>
+            </h1>
+            <div className="small-caps mt-6" style={{color:'#FFFFFF', opacity: 0.85, letterSpacing: '0.25em'}}>An Editorial Dashboard · The Substack Series</div>
+          </div>
+        </div>
+
+        {/* Cover headline */}
+        <div className="max-w-7xl mx-auto px-6 py-16 md:py-24 text-center">
+          <div className="small-caps burgundy-accent mb-6" style={{fontSize: '11px'}}>The Fashion Issue</div>
+          <h2 className="display" style={{fontSize: 'clamp(2.5rem, 8vw, 6rem)', lineHeight: 0.95}}>
+            The Cool Girls<br/>
+            <span className="serif" style={{fontStyle: 'italic', fontWeight: 500, letterSpacing: '-0.01em'}}>Brand Index</span>
+          </h2>
+          <div className="rule-thick mx-auto my-8"></div>
+          <p className="serif italic max-w-2xl mx-auto" style={{fontSize: 'clamp(16px, 2vw, 22px)', lineHeight: 1.45, fontWeight: 400, color: '#2A2A2A'}}>
+            The ones you notice before they're everywhere. A growing list of under-the-radar labels worn by people with great taste — not massive reach.
+          </p>
+          <div className="small-caps-muted mt-8">
+            {BRANDS.length} Brands · {new Set(BRANDS.map(b => b.country).filter(c => c !== 'Unknown')).size} Countries · {new Set(BRANDS.map(b => b.category)).size} Categories
+          </div>
+        </div>
+
+        <div className="rule-black"></div>
+      </header>
+
+      <main className="max-w-7xl mx-auto px-6 py-12">
+
+        <section className="mb-16" style={{borderTop: '1px solid #111111', borderBottom: '1px solid #111111'}}>
+          <div className="grid grid-cols-2 md:grid-cols-5" style={{}}>
+            <KPI value={total} label="Brands" sublabel="in current view" />
+            <KPI value={cats} label="Categories" sublabel="fashion to jewelry" />
+            <KPI value={countries} label="Countries" sublabel="of origin" />
+            <KPI value={avgScore} label="Avg Score" sublabel="out of 10" />
+            <KPI value={highTierPct + '%'} label="High Tier" sublabel="investment pieces" />
+          </div>
+        </section>
+
+        <section className="mb-16 p-8" style={{borderTop: '1px solid #111111', borderBottom: '1px solid #111111'}}>
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div className="small-caps">Refine the Index</div>
+            <div className="flex gap-2">
+              <button className="btn" onClick={surpriseMe}>Surprise Me</button>
+              <button className="btn" onClick={resetFilters} disabled={!totalActiveFilters}>
+                Reset {totalActiveFilters > 0 ? '(' + totalActiveFilters + ')' : ''}
+              </button>
+            </div>
+          </div>
+          <input type="text" placeholder="Search a brand, country, aesthetic…" value={filters.search} onChange={e => setFilters(f => ({...f, search: e.target.value}))} className="mb-4" />
+          <div className="grid md:grid-cols-2 gap-x-8 gap-y-4">
+            <FilterGroup label="Category" options={allCategories} selected={filters.categories} onToggle={v => toggleFilter('categories', v)} />
+            <FilterGroup label="Country" options={allCountries} selected={filters.countries} onToggle={v => toggleFilter('countries', v)} />
+            <FilterGroup label="City Hub" options={allCities} selected={filters.cities} onToggle={v => toggleFilter('cities', v)} />
+            <FilterGroup label="Price Tier" options={PRICE_ORDER} selected={filters.priceTiers} onToggle={v => toggleFilter('priceTiers', v)} />
+          </div>
+          <details className="mt-4">
+            <summary className="small-caps">+ Aesthetic & Score</summary>
+            <div className="mt-4 grid md:grid-cols-2 gap-6">
+              <div>
+                <div className="small-caps mb-2">Aesthetic</div>
+                <div className="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto scrollbar-thin pr-2">
+                  {allAesthetics.map(a => (
+                    <span key={a} className={'chip ' + (filters.aesthetics.includes(a) ? 'active' : '')} onClick={() => toggleFilter('aesthetics', a)}>{a}</span>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <div className="small-caps mb-2">Cool Girl Score: {filters.scoreMin}–{filters.scoreMax}</div>
+                <div className="flex gap-3 items-center">
+                  <input type="range" min="1" max="10" value={filters.scoreMin} onChange={e => setFilters(f => ({...f, scoreMin: Math.min(+e.target.value, f.scoreMax)}))} className="flex-1" />
+                  <input type="range" min="1" max="10" value={filters.scoreMax} onChange={e => setFilters(f => ({...f, scoreMax: Math.max(+e.target.value, f.scoreMin)}))} className="flex-1" />
+                </div>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        {surprise && (
+          <section className="p-10 mb-12" style={{background: '#111111', color:'#FFFFFF'}}>
+            <div className="flex justify-between items-start mb-4">
+              <div className="small-caps burgundy-accent">A Discovery</div>
+              <button onClick={() => setSurprise(null)} style={{color:'#FFFFFF',background:'transparent',border:'none',fontSize:'24px',cursor:'pointer',lineHeight:1}}>×</button>
+            </div>
+            <h3 className="display mb-3" style={{fontSize:'clamp(2.5rem, 6vw, 4.5rem)', fontWeight:700, letterSpacing:'-0.02em', color:'#FFFFFF'}}>{surprise.brand}</h3>
+            <div className="small-caps mb-6" style={{color:'#FFFFFF', opacity: 0.7}}>
+              {surprise.category} · {surprise.cityHub ? surprise.cityHub + ', ' : ''}{surprise.country !== 'Unknown' ? surprise.country : '—'} · Score {surprise.coolGirlScore}/10
+            </div>
+            <p className="serif italic mb-6" style={{fontSize:'20px', lineHeight: 1.45, color:'#FFFFFF', maxWidth:'42rem'}}>{surprise.description}</p>
+            <a href={surprise.website} target="_blank" rel="noopener noreferrer" style={{background:'#7C1E2C',color:'#FFFFFF',padding:'12px 28px',textDecoration:'none',fontFamily:'Helvetica Neue,Helvetica,Arial,sans-serif',fontSize:'10px',letterSpacing:'0.22em',textTransform:'uppercase',fontWeight:500,display:'inline-block'}}>Visit {surprise.brand} →</a>
+          </section>
+        )}
+
+        <div style={{height:"1px", background:"#111111", width:"100%", margin:"4rem 0"}}></div>
+
+        <SectionHeader number="I" title="The Full Index" subtitle={total + ' brands. Sort, search, click through to each label.'} />
+        <div className="overflow-hidden mb-12" style={{borderTop:'2px solid #111111'}}>
+          <div className="overflow-x-auto scrollbar-thin">
+            <table className="w-full">
+              <thead style={{borderTop:'2px solid #111111', borderBottom:'1px solid #111111'}}>
+                <tr>
+                  {[
+                    {k:'brand',label:'Brand'},
+                    {k:'category',label:'Category'},
+                    {k:'country',label:'Origin'},
+                    {k:'cityHub',label:'City'},
+                    {k:'priceTier',label:'Tier'},
+                    {k:'coolGirlScore',label:'Score'}
+                  ].map(col => (
+                    <th key={col.k} className="px-4 py-4 text-left cursor-pointer" onClick={() => setSortBy(s => ({key: col.k, dir: s.key === col.k && s.dir === 'asc' ? 'desc' : 'asc'}))}>
+                      {col.label} {sortBy.key === col.k ? (sortBy.dir === 'asc' ? '↑' : '↓') : ''}
+                    </th>
+                  ))}
+                  <th className="px-4 py-4 text-left">Site</th>
+                </tr>
+              </thead>
+              <tbody>
+                {sortedTable.map(b => (
+                  <tr key={b.brand} className="row-hover" style={{borderBottom:'1px solid #E8E8E8'}}>
+                    <td className="px-4 py-4 display" style={{fontSize:'20px', fontWeight:500}}>{b.brand}</td>
+                    <td className="px-4 py-4 small-caps-muted" style={{fontSize:'11px'}}>{b.category}</td>
+                    <td className="px-4 py-4 small-caps-muted" style={{fontSize:'11px'}}>{b.country !== 'Unknown' ? b.country : '—'}</td>
+                    <td className="px-4 py-4 small-caps-muted" style={{fontSize:'11px'}}>{b.cityHub || '—'}</td>
+                    <td className="px-4 py-4 small-caps-muted" style={{fontSize:'11px'}}>{b.priceTier}</td>
+                    <td className="px-4 py-4 serif burgundy-accent" style={{fontSize:'24px', fontWeight:500, fontStyle:'italic'}}>{b.coolGirlScore}</td>
+                    <td className="px-4 py-4"><a href={b.website} target="_blank" rel="noopener noreferrer" className="small-caps burgundy-accent" style={{textDecoration:'none',fontSize:'10px'}}>Visit ↗</a></td>
+                  </tr>
+                ))}
+                {sortedTable.length === 0 && (
+                  <tr><td colSpan="7" className="px-4 py-12 text-center serif italic text-stone-500">No brands match these filters. Try resetting.</td></tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style={{height:"1px", background:"#111111", width:"100%", margin:"4rem 0"}}></div>
+
+        <SectionHeader number="II" title="If You Love ___, Try ___" subtitle="Pick a brand you love, find three more like it." />
+        <div className="p-8 mb-12" style={{borderTop:'1px solid #111111', borderBottom:'1px solid #111111'}}>
+          <select value={recommendBrand} onChange={e => setRecommendBrand(e.target.value)} className="mb-6 md:max-w-md">
+            <option value="">Choose a brand you love…</option>
+            {BRANDS.slice().sort((a,b)=>a.brand.localeCompare(b.brand)).map(b => (
+              <option key={b.brand} value={b.brand}>{b.brand}</option>
+            ))}
+          </select>
+          {recommendations.length > 0 && (
+            <div className="grid md:grid-cols-3 gap-4">
+              {recommendations.map((b, i) => (
+                <a key={b.brand} href={b.website} target="_blank" rel="noopener noreferrer" className="card-bordered p-6 transition" style={{textDecoration:'none',color:'inherit'}} onMouseEnter={e=>e.currentTarget.style.background='#F7F4F1'} onMouseLeave={e=>e.currentTarget.style.background='#FFFFFF'}>
+                  <div className="small-caps burgundy-accent mb-3">Match · 0{i+1}</div>
+                  <h4 className="display mb-2" style={{fontSize:'28px', fontWeight:700, letterSpacing:'-0.01em'}}>{b.brand}</h4>
+                  <div className="small-caps-muted mb-3" style={{fontSize:'10px'}}>{b.category} · {b.cityHub ? b.cityHub + ', ' : ''}{b.country !== 'Unknown' ? b.country : '—'}</div>
+                  <p className="serif italic" style={{fontSize:'14px', lineHeight:1.45}}>{b.description.slice(0,120)}…</p>
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div style={{height:"1px", background:"#111111", width:"100%", margin:"4rem 0"}}></div>
+
+        <SectionHeader number="III" title="The Cool Girl Score" subtitle="A composite of cult status, craft, and editorial signal. Inferred — not gospel." />
+        <div className="grid md:grid-cols-3 gap-6 mb-12">
+          <div className="md:col-span-1">
+            <ChartCard title="Score Distribution" insight={insights.score}>
+              <ResponsiveContainer>
+                <BarChart data={scoreDistData} margin={{top:5,right:10,left:0,bottom:5}}>
+                  <CartesianGrid stroke="#E8E8E8" vertical={false} />
+                  <XAxis dataKey="score" stroke="#111111" fontSize={11} />
+                  <YAxis stroke="#9A9A9A" fontSize={11} />
+                  <Tooltip content={<CustomTooltip />} />
+                  <Bar dataKey="count" fill="#111111" radius={[0,0,0,0]} />
+                </BarChart>
+              </ResponsiveContainer>
+            </ChartCard>
+          </div>
+
+          <div className="md:col-span-2">
+            <ChartCard title="Score × Price — Hover to Explore" insight={insights.jewelry} height={380}>
+              <ResponsiveContainer>
+                <ScatterChart margin={{top:20,right:30,left:30,bottom:40}}>
+                  <CartesianGrid stroke="#E8E8E8" />
+                  <XAxis type="number" dataKey="x" domain={[0,11]} ticks={[1,2,3,4,5,6,7,8,9,10]} stroke="#111111" fontSize={11} />
+                  <YAxis type="number" dataKey="y" domain={[0,4]} ticks={[1,2,3]} stroke="#111111" fontSize={11}
+                    tickFormatter={(v) => PRICE_ORDER[v-1] || ''} width={70} />
+                  <Tooltip content={({active, payload}) => {
+                    if (!active || !payload || !payload.length) return null;
+                    const d = payload[0].payload;
+                    return (
+                      <div style={{background:'#FFFFFF',border:'1px solid #111111',padding:'10px 14px',fontSize:12,maxWidth:280}}>
+                        <div style={{fontFamily:'Helvetica Neue,Helvetica,Arial,sans-serif',fontSize:18,fontWeight:500,marginBottom:4}}>{d.brand}</div>
+                        <div style={{color:'#9A9A9A',fontSize:10,letterSpacing:'0.1em',textTransform:'uppercase',marginBottom:6}}>{d.category} · Score {d.x}/10</div>
+                        <div style={{fontStyle:'italic',fontFamily:'Helvetica Neue,Helvetica,Arial,sans-serif',fontSize:13,lineHeight:1.4}}>{d.description.slice(0,140)}{d.description.length > 140 ? '…' : ''}</div>
+                      </div>
+                    );
+                  }} />
+                  <Scatter data={scatterData}>
+                    {scatterData.map((d, i) => <Cell key={i} fill={catColors[d.category] || '#2A2A2A'} fillOpacity={0.7} />)}
+                  </Scatter>
+                </ScatterChart>
+              </ResponsiveContainer>
+            </ChartCard>
+          </div>
+        </div>
+
+        <div style={{height:"1px", background:"#111111", width:"100%", margin:"4rem 0"}}></div>
+
+        <SectionHeader number="IV" title="The Editor's Ten" subtitle="The highest-scoring brands in the current view. Where taste concentrates." />
+        <div className="grid md:grid-cols-2 gap-4 mb-12">
+          {topPicks.map((b, i) => (
+            <a key={b.brand} href={b.website} target="_blank" rel="noopener noreferrer" className="card-bordered p-6 transition" style={{textDecoration:'none',color:'inherit',transition:'all 0.2s ease'}} onMouseEnter={e=>e.currentTarget.style.background='#F7F4F1'} onMouseLeave={e=>e.currentTarget.style.background='#FFFFFF'}>
+              <div className="flex items-baseline gap-5">
+                <div className="serif burgundy-accent" style={{fontSize:'58px', fontStyle:'italic', fontWeight:500, minWidth:60, lineHeight:0.9, letterSpacing:'-0.02em'}}>{i+1}</div>
+                <div className="flex-1">
+                  <div className="flex justify-between items-baseline gap-2 mb-2">
+                    <h4 className="display" style={{fontSize:'26px', fontWeight:700, letterSpacing:'-0.02em'}}>{b.brand}</h4>
+                    <span className="small-caps burgundy-accent">{b.coolGirlScore}/10</span>
+                  </div>
+                  <div className="small-caps-muted mb-3" style={{fontSize: '10px'}}>
+                    {b.category} · {b.cityHub ? b.cityHub + ', ' : ''}{b.country !== 'Unknown' ? b.country : '—'} · {b.priceTier}
+                  </div>
+                  <p className="serif italic" style={{fontSize:'15px', color:'#2A2A2A', lineHeight:1.45}}>{b.description}</p>
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+
+        <section className="text-center py-20 max-w-2xl mx-auto">
+          <div style={{height:"1px", background:"#111111", width:"60px", margin:"0 auto 3rem"}}></div>
+          <div className="small-caps burgundy-accent mb-6" style={{fontSize:'11px'}}>Editor's Note</div>
+          <p className="serif mb-8" style={{fontSize: 'clamp(1.5rem, 3.5vw, 2.6rem)', fontStyle:'italic', fontWeight:400, lineHeight:1.3, color:'#111111'}}>
+            "{insights.closing}"
+          </p>
+          <div className="rule-thick mx-auto mb-6"></div>
+          <p className="small-caps">Katie Durko · Editor</p>
+          <p className="serif italic mt-3" style={{fontSize:'14px', color:'#6B6B6B'}}>A growing list. Always.</p>
+        </section>
+
+      </main>
+
+      <footer style={{borderTop: '1px solid #111111'}}>
+        <div className="max-w-7xl mx-auto px-6 py-8 flex flex-wrap justify-between items-center gap-3">
+          <div className="small-caps">© Katie's Edit · The Cool Girls Brand Index · May 2026</div>
+          <div className="serif italic" style={{fontSize:'13px', color:'#6B6B6B'}}>Origins and scores are confirmed where possible, inferred elsewhere. Directional, not definitive.</div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<Dashboard />);
+</script>
+</body>
+</html>
